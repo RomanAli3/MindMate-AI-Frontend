@@ -4,6 +4,7 @@ import LoginPage  from './pages/loginPage'
 import AboutPage from './pages/aboutPage'
 import OutletPage from './pages/OutletPage';
 import SignupPage from './pages/signupPage';
+import ProfilePage from './pages/profilePage';
 function Router(){
     return(
 
@@ -14,6 +15,8 @@ function Router(){
             </Route>
             <Route path='/login' element={<LoginPage/>}/>
             <Route path='/signup' element={<SignupPage/>}/>
+            <Route path='/profile' element={<ProfilePage/>}/>
+
 
         </Routes>
    
