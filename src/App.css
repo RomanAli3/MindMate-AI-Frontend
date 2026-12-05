@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
 * {
-  font-family: "Outfit", sans-serif;
+  font-family: 'Outfit', "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+
 }
