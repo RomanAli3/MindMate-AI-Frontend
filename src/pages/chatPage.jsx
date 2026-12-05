@@ -23,7 +23,12 @@ const scrollToBottom = () => {
   });
 };
    
-
+useEffect(() => {
+  chatEndRef.current?.scrollIntoView({
+    behavior: "smooth",
+    block: "end",
+  });
+}, [response, isLoading]);
    const {conversetionId}=useParams()
    
    const getChatHistory=async()=>{
@@ -79,6 +84,7 @@ const scrollToBottom = () => {
         console.error('Failed to generate message:', data);
         setError(data.message || 'Failed to generate message. Please try again.');
       }
+      
 
     }
   catch (error) {
@@ -86,6 +92,7 @@ const scrollToBottom = () => {
     }
     finally{
         setIsLoading(false);
+        scrollToBottom()
     }
 
    }
@@ -103,6 +110,7 @@ const scrollToBottom = () => {
         <br/>
        <div className="flex  flex-1 flex-col overflow-y-auto  gap-2 p-4 text-sm">
       
+      {isLoading && <TypingIndicator />}
         {response.length>0 ?
         <div className=" p-4 rounded-lg pb-12 flex gap-3 flex-col">
           {response?.map((item=>(
