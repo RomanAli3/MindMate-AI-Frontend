@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {faArrowDown,faArrowUp  } from "@fortawesome/free-solid-svg-icons";
+import {faArrowDown,faArrowUp,faSpinner  } from "@fortawesome/free-solid-svg-icons";
 import ReactMarkdown from 'react-markdown';
 
 import { useEffect ,useState} from "react";
@@ -100,7 +100,7 @@ useEffect(() => {
     <main className='h-screen flex flex-col flex-1 bg-linear-to-br from-slate-50 via-blue-50 to-violet-50   md:ml-0 ml-21 '>
 <button
   onClick={scrollToBottom}
-  className="fixed bottom-24 h-10 w-10 right-8 border
+  className="fixed bottom-28 h-10 w-10 right-8 border
    p-2 cursor-pointer rounded-full shadow-lg 
   hover:bg-gray-200 transition-all"
   title="Scroll to bottom"
@@ -110,7 +110,17 @@ useEffect(() => {
         <br/>
        <div className="flex  flex-1 flex-col overflow-y-auto  gap-2 p-4 text-sm">
       
-      {isLoading && <TypingIndicator />}
+    {isLoading && (
+  <div className="fixed inset-0 z-50 bg-black/30 flex items-center justify-center">
+    <div className="bg-white p-4 rounded-xl shadow-lg">
+      <FontAwesomeIcon
+        icon={faSpinner}
+        spin
+        className="text-blue-500 animate-spin text-3xl"
+      />
+    </div>
+  </div>
+)}
         {response.length>0 ?
         <div className=" p-4 rounded-lg pb-12 flex gap-3 flex-col">
           {response?.map((item=>(

@@ -76,9 +76,8 @@ function SideBar() {
 
     }
   }
- useEffect(()=>{
-    getHistory();
-   },[])
+
+ 
   useEffect(() => {
     getUser();
   }, []);

@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {faArrowUp  } from "@fortawesome/free-solid-svg-icons";
+import {faArrowUp,faSpinner  } from "@fortawesome/free-solid-svg-icons";
 import { useEffect ,useState} from "react";
 import ReactMarkdown from 'react-markdown';
 
@@ -8,6 +8,7 @@ import { useContext } from "react";
 import { UserContext } from "../context/user.context.jsx";
 import { useParams,useNavigate } from 'react-router-dom';
 function HomePage() {
+    const [isLoading, setIsLoading] = useState(false);
 
   const navigate=useNavigate()
   const {user,setUser}=useContext(UserContext)
@@ -39,6 +40,7 @@ function HomePage() {
     setError('Please enter a prompt');
     }
     try {
+      setIsLoading(true)
       const res = await fetch('http://localhost:3000/gemini/chat', {
         method: 'POST',
         credentials: 'include',
@@ -62,12 +64,26 @@ function HomePage() {
   catch (error) {
     console.error('An error occurred while generating message:', error);
     }
+    finally {
+      setIsLoading(false);
+    }
 
    }
   return (
     <main className='h-screen flex bg-linear-to-br from-slate-50 via-blue-50 to-violet-50 flex-col flex-1  md:ml-0 ml-21 '>
 
-        <div className="p-4  text-lg"><h3>👋 Welcome to MindMate AI</h3></div>
+
+{isLoading && (
+  <div className="fixed inset-0 z-50 bg-black/30 flex items-center justify-center">
+    <div className="bg-white p-4 rounded-xl shadow-lg">
+      <FontAwesomeIcon
+        icon={faSpinner}
+        spin
+        className="text-blue-500 animate-spin text-3xl"
+      />
+    </div>
+  </div>
+)}        <div className="p-4  text-lg"><h3>👋 Welcome to MindMate AI</h3></div>
         <br/>
        <div className="flex  flex-1 flex-col gap-2 p-4 text-sm">
         {response.length>0 ?
