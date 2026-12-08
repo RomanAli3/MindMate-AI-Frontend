@@ -85,7 +85,7 @@ function SideBar() {
    <section className="sideBar fixed md:static z-50">
     <div className={`sideBar__container bg-gray-100  relative shadow-gray-500 shadow-2xl  min-h-screen ${isSidebarOpen ? 'w-64' : 'w-20'} transition-all duration-300`}>
       <div className={`sideBar_nav flex  p-3 ${isSidebarOpen?'flex-row ':'flex-col gap-2'} justify-between items-center`}>
-       <div className="flex items-center ">
+       <div onClick={()=>navigate("/")} className="flex cursor-pointer items-center ">
          <span><img className='h-8 md:h-9 md:w-9 w-8' src='/logo.png' /></span>
         <span><h1  className={`text-md md:text-lg font-semibold ${isSidebarOpen?'':'hidden'}`}>MindMate AI</h1></span>
        </div>

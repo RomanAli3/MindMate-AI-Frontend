@@ -122,7 +122,7 @@ useEffect(() => {
   </div>
 )}
         {response.length>0 ?
-        <div className=" p-4 rounded-lg pb-12 flex gap-3 flex-col">
+        <div className=" p-4 rounded-lg  ml-0 md:ml-20 pb-12 flex gap-3 flex-col">
           {response?.map((item=>(
             <div key={item._id} className={`mb-2   p-3 rounded-lg ${item.role === 'user' ?'text-right w-full md:w-3/4  ':'bg-gray-100 w-full md:w-3/4 text-left shadow-md'} `}>
               <p className={`${item.role === 'user' ?'text-right':'text-left'} font-semibold`}>{item.role === 'user' ? 'You' : 'MindMate'}</p>
