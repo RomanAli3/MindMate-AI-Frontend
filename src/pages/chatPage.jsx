@@ -124,7 +124,7 @@ useEffect(() => {
         {response.length>0 ?
         <div className=" p-4 rounded-lg  ml-0 md:ml-20 pb-12 flex gap-3 flex-col">
           {response?.map((item=>(
-            <div key={item._id} className={`mb-2   p-3 rounded-lg ${item.role === 'user' ?'text-right w-full md:w-3/4  ':'bg-gray-100 w-full md:w-3/4 text-left shadow-md'} `}>
+            <div key={item._id} className={`mb-2   p-3 rounded-lg ${item.role === 'user' ?'text-right w-full md:w-3/4  ':'bg-white w-full md:w-3/4 text-left '} `}>
               <p className={`${item.role === 'user' ?'text-right':'text-left'} font-semibold`}>{item.role === 'user' ? 'You' : 'MindMate'}</p>
               <p className={`ml-4 font-mono ${item.role === 'user' ?'text-right':'text-left'} text-lg `}><ReactMarkdown>{item.text}</ReactMarkdown></p>
               </div>)))}
