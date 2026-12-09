@@ -96,8 +96,8 @@ function HomePage() {
               </div>)))}
           </div>
           :
-          <div className='flex justify-center w-full items-center p-4 text-3xl text-center font-semibold text-gray-600'>
-            <h5 className="text-cemter">Hi {user?.name||"User"}, what's on your mind?</h5>
+          <div className='flex justify-center w-full items-center p-4 text-3xl text-center font-bold text-gray-600'>
+            <h5 className="text-cemter capitalize">Hi {user?.name||"User"}, what's on your mind?</h5>
           </div>
         }
 
