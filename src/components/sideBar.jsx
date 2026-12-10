@@ -143,7 +143,7 @@ function SideBar() {
              }
       }}
       title={`${user?.email?"Profile setting":"Login/Signup"}`}
-        className='w-10 h-10 rounded-full flex l justify-center items-center text-bold text-xl bg-gray-300'>{user?.name.slice(0,1).toUpperCase() || 'U'}</div>
+        className='w-10 h-10 rounded-full flex l text-gray-800 justify-center items-center text-bold text-xl bg-gray-300'>{user?.name.slice(0,1).toUpperCase() || <FontAwesomeIcon icon={faUser}/> }</div>
        <div  onClick={()=>{
        if(user?.email){
            navigate('/profile')
@@ -152,7 +152,7 @@ function SideBar() {
              navigate('/login')
              }
       }} className={`flex items-center gap-4 justify-between flex-1 min-w-0 ${isSidebarOpen?'':'hidden'}`}>
-         <p className={` text-xs truncate max-w-24 ${isSidebarOpen?'':'hidden'}`}>{user?.email||'Login/signup'}</p>
+         <p className={` text-xs font-bold truncate max-w-24 ${isSidebarOpen?'':'hidden'}`}>{user?.email||'Login/signup'}</p>
        {user?.email&&
         <span className={`text-gray-600 gap-2 text-lg flex ${isSidebarOpen?'':'hidden'}`}><FontAwesomeIcon
         

@@ -1,5 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {faArrowUp,faSpinner  } from "@fortawesome/free-solid-svg-icons";
+import { Sparkle } from "lucide-react";
 import { useEffect ,useState} from "react";
 import ReactMarkdown from 'react-markdown';
 
@@ -70,7 +71,7 @@ function HomePage() {
 
    }
   return (
-    <main className='h-screen flex bg-linear-to-br from-slate-50 via-blue-50 to-violet-50 flex-col flex-1  md:ml-0 ml-21 '>
+    <main className='h-screen flex bg-linear-to-br  flex-col flex-1  md:ml-0 ml-21 '>
 
 
 {isLoading && (
@@ -83,7 +84,7 @@ function HomePage() {
       />
     </div>
   </div>
-)}        <div className="p-4  text-lg"><h3>👋 Welcome to MindMate AI</h3></div>
+)}        <div className="p-4  text-lg"><h3 className="flex items-center gap-2"><Sparkle className="w-5 h-5 text-blue-500" />Welcome to MindMate AI</h3></div>
         <br/>
        <div className="flex  flex-1 flex-col gap-2 p-4 text-sm">
         {response.length>0 ?
@@ -96,15 +97,15 @@ function HomePage() {
               </div>)))}
           </div>
           :
-          <div className='flex justify-center w-full items-center p-4 text-3xl text-center font-bold text-gray-600'>
-            <h5 className="text-cemter capitalize">Hi {user?.name||"User"}, what's on your mind?</h5>
+          <div className='flex justify-center w-full items-center p-4 text-2xl md:text-4xl text-center font-bold text-gray-600'>
+            <h5 className="text-cemter plus-jakarta-sans capitalize">Hi {user?.name||"User"}, what's on your mind?</h5>
           </div>
         }
 
         </div>
-        <div className="flex pb-15 justify-center ">
-         <form onSubmit={handleChatSubmit} className="flex gap-2 items-center">
-          <input placeholder="Ask MindMate" value={prompt} onChange={(e)=>setPrompt(e.target.value)} className="w-50 shadow-lg md:w-130 p-5 py-1.5 outline active:outline-gray-400 rounded-2xl" />
+        <div className="flex pb-15  justify-center ">
+         <form onSubmit={handleChatSubmit} className="flex bg-white/90 w-70  rounded-2xl shadow-lg border border-gray-200 md:w-140 p-2 md:p-3 gap-2 items-center">
+          <input placeholder="Ask MindMate" value={prompt} onChange={(e)=>setPrompt(e.target.value)} className="w-50  md:w-130 p-5 py-1.5 active:outline-none focus:outline-none rounded-2xl" />
         <button type="submit" className="h-9 w-9 bg-blue-500 shadow cursor-pointer  text-white rounded-full"><FontAwesomeIcon icon={faArrowUp} /></button>
          </form>
         </div>

@@ -93,11 +93,12 @@ useEffect(() => {
     finally{
         setIsLoading(false);
         scrollToBottom()
+        setPrompt('')
     }
 
    }
   return (
-    <main className='h-screen flex flex-col flex-1 bg-linear-to-br from-slate-50 via-blue-50 to-violet-50   md:ml-0 ml-21 '>
+    <main className='h-screen flex flex-col flex-1   md:ml-0 ml-21 '>
 <button
   onClick={scrollToBottom}
   className="fixed bottom-28 h-10 w-10 right-8 border
@@ -121,25 +122,51 @@ useEffect(() => {
     </div>
   </div>
 )}
-        {response.length>0 ?
-        <div className=" p-4 rounded-lg  ml-0 md:ml-20 pb-12 flex gap-3 flex-col">
-          {response?.map((item=>(
-            <div key={item._id} className={`mb-2   p-3 rounded-lg ${item.role === 'user' ?'text-right w-full md:w-3/4  ':'bg-white w-full md:w-3/4 text-left '} `}>
-              <p className={`${item.role === 'user' ?'text-right':'text-left'} font-semibold`}>{item.role === 'user' ? 'You' : 'MindMate'}</p>
-              <p className={`ml-4 font-mono ${item.role === 'user' ?'text-right':'text-left'} text-lg `}><ReactMarkdown>{item.text}</ReactMarkdown></p>
-              </div>)))}
-              <div ref={chatEndRef}></div>
-          </div>
-          :
-          <div  className='flex justify-center w-full items-center p-4 text-3xl text-center font-bold text-gray-600'>
-            <h5 className="text-cemter capitalize">Hi {user?.name ||"User"}, what's on your mind?</h5>
-          </div>
-        }
+       {response.length > 0 ? (
+  <div className="p-4 rounded-lg ml-0 md:ml-20 pb-12 flex gap-5 flex-col">
+    {response?.map((item) => (
+      <div
+        key={item._id}
+        className={`mb-2 p-3 rounded-lg w-full md:w-3/4 ${
+          item.role === 'user' ? 'text-right' : 'bg-gray-50 text-left'
+        }`}
+      >
+        <p className={`${item.role === 'user' ? 'justify-end' : 'justify-start'} flex font-semibold`}>
+          {item.role !== 'user' && (
+            <div className="bg-white font-bold">
+              <img className="h-5 w-5" src="/logo.png" alt="logo" />
+            </div>
+          )}
+          {item.role === 'user' ? '' : 'MindMate'}
+        </p>
+
+        {/* Yahan ml-auto add kiya gaya hai taake blue box right side par chala jaye */}
+        <div
+          className={`font-mono text-lg ${
+            item.role === 'user'
+              ? 'ml-auto bg-blue-100 p-2 px-3 rounded-lg w-fit text-left'
+              : 'ml-4 text-left'
+          }`}
+        >
+          <ReactMarkdown>{item.text}</ReactMarkdown>
+        </div>
+      </div>
+    ))}
+    <div ref={chatEndRef}></div>
+  </div>
+) : (
+  <div className="flex justify-center w-full items-center p-4 text-3xl text-center font-bold text-gray-600">
+    <h5 className="text-center capitalize">
+      Hi {user?.name || 'User'}, what's on your mind?
+    </h5>
+  </div>
+)}
+
 
         </div>
-        <div  className="flex pb-15 justify-center ">
-         <form onSubmit={handleChatSubmit} className="flex gap-2 items-center">
-          <input placeholder="Ask MindMate" value={prompt} onChange={(e)=>setPrompt(e.target.value)} className="w-50 shadow-lg md:w-130 p-5 py-1.5 outline active:outline-gray-400 rounded-2xl" />
+       <div className="flex pb-15  justify-center ">
+         <form onSubmit={handleChatSubmit} className="flex bg-white/90 w-70  rounded-2xl shadow-lg border border-gray-200 md:w-140 p-3 gap-2 items-center">
+          <input placeholder="Ask MindMate" value={prompt} onChange={(e)=>setPrompt(e.target.value)} className="w-50  md:w-130 p-5 py-1.5 active:outline-none focus:outline-none rounded-2xl" />
         <button type="submit" className="h-9 w-9 bg-blue-500 shadow cursor-pointer  text-white rounded-full"><FontAwesomeIcon icon={faArrowUp} /></button>
          </form>
         </div>

@@ -4,3 +4,9 @@
   font-family: '', "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
 
 }
+.plus-jakarta-sans{
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
